@@ -1,0 +1,20 @@
+{
+  "name": "humming-to-notation",
+  "version": "1.0.0",
+  "description": "一个基于Web的应用程序，可以识别用户的哼唱音频并自动生成对应的简谱。",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "fft-js": "^0.0.12",
+    "multer": "^2.0.2",
+    "node-wav": "^0.0.2"
+  }
+}

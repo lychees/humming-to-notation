@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>哼唱识别简谱生成器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 哼唱识别简谱生成器</h1>
+            <p>录制您的哼唱，自动生成对应的简谱</p>
+        </header>
+
+        <main>
+            <div class="recording-section">
+                <div class="recording-controls">
+                    <button id="recordBtn" class="btn btn-primary">
+                        <span class="icon">🎤</span>
+                        开始录音
+                    </button>
+                    <button id="stopBtn" class="btn btn-secondary" disabled>
+                        <span class="icon">⏹️</span>
+                        停止录音
+                    </button>
+                    <button id="playBtn" class="btn btn-secondary" disabled>
+                        <span class="icon">▶️</span>
+                        播放录音
+                    </button>
+                </div>
+
+                <div class="recording-status">
+                    <div id="recordingIndicator" class="recording-indicator">
+                        <span class="pulse"></span>
+                        <span id="statusText">准备录音</span>
+                    </div>
+                    <div id="timer" class="timer">00:00</div>
+                </div>
+
+                <div class="audio-visualizer">
+                    <canvas id="visualizer" width="400" height="100"></canvas>
+                </div>
+            </div>
+
+            <div class="upload-section">
+                <div class="file-upload">
+                    <input type="file" id="audioFile" accept=".wav,.mp3,.m4a" hidden>
+                    <button id="uploadBtn" class="btn btn-outline">
+                        <span class="icon">📁</span>
+                        或选择音频文件
+                    </button>
+                </div>
+            </div>
+
+            <div class="process-section">
+                <button id="processBtn" class="btn btn-success" disabled>
+                    <span class="icon">🎼</span>
+                    生成简谱
+                </button>
+            </div>
+
+            <div id="loadingSection" class="loading-section" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p>正在分析音频，生成简谱中...</p>
+            </div>
+
+            <div id="resultSection" class="result-section" style="display: none;">
+                <h2>生成的简谱</h2>
+                <div id="notationDisplay" class="notation-display"></div>
+                <div class="result-actions">
+                    <button id="playNotationBtn" class="btn btn-success">
+                        <span class="icon">🎵</span>
+                        播放简谱
+                    </button>
+                    <button id="stopNotationBtn" class="btn btn-secondary" disabled>
+                        <span class="icon">⏹️</span>
+                        停止播放
+                    </button>
+                    <button id="downloadBtn" class="btn btn-outline">
+                        <span class="icon">💾</span>
+                        下载简谱
+                    </button>
+                    <button id="resetBtn" class="btn btn-secondary">
+                        <span class="icon">🔄</span>
+                        重新开始
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="tips">
+                <h3>使用提示：</h3>
+                <ul>
+                    <li>🎤 请在安静的环境中录音，确保音质清晰</li>
+                    <li>🎵 哼唱时尽量保持音调稳定，避免过快的音调变化</li>
+                    <li>⏱️ 建议录音时长在5-30秒之间</li>
+                    <li>🎼 支持WAV、MP3、M4A格式的音频文件</li>
+                </ul>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
